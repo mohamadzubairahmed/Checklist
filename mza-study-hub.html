@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MZA Study Hub</title>
+<style>
+:root{--bg:#07111f;--card:#ffffff0d;--line:#ffffff1f;--tx:#eaf2ff;--mut:#94a7c2;--g:#10d99a;--b:#2f8cff}
+[data-t=light]{--bg:#eef3fa;--card:#ffffffd9;--line:#0b1f3a22;--tx:#0d1b2e;--mut:#51637d;--g:#047857;--b:#1463d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#2f8cff2e,transparent 45%),var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+nav{position:fixed;inset:0 auto 0 0;width:210px;padding:16px;border-right:1px solid var(--line);overflow:auto}
+nav a{display:flex;gap:10px;align-items:center;padding:9px;border-radius:9px;color:var(--mut);text-decoration:none;white-space:nowrap}nav a.on{background:var(--card);color:var(--g)}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+main{margin-left:210px;padding:22px;max-width:1100px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));margin-bottom:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(12px);min-width:0;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 11px;max-width:100%}
+option{color:#000}button{cursor:pointer;transition:transform .15s}button:hover{transform:translateY(-2px)}
+.p{background:linear-gradient(100deg,var(--g),var(--b));color:#02121c;border:0;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--b));animation:w .8s}@keyframes w{from{width:0}}
+.ring{width:120px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--g) calc(var(--v)*1%),var(--line) 0)}.ring b{background:var(--bg);width:96px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.chart{display:flex;gap:8px;align-items:end;height:130px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.chart i{display:block;background:var(--b);border-radius:6px 6px 0 0;min-height:2px}
+.done .n{text-decoration:line-through;color:var(--g)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--g)}
+.now{border-color:var(--g);box-shadow:0 0 18px #10d99a66}small{color:var(--mut)}.big{font-size:64px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+footer{text-align:center;color:var(--mut);padding:24px 0}
+#pop{position:fixed;inset:0;z-index:9;background:#050c18f2;color:#eaf2ff;display:grid;place-content:center;text-align:center;padding:20px}#pop[hidden]{display:none}
+#pop h1{font-size:clamp(26px,6vw,48px)}.logo{font-size:88px;font-weight:900;background:linear-gradient(100deg,#10d99a,#2f8cff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #10d99a88)}
+.dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#10d99a;animation:f 6s infinite alternate}@keyframes f{to{transform:translateY(-70px);opacity:.1}}
+.focus nav,.focus footer{display:none}.focus main{margin:auto}
+@media(max-width:760px){nav{inset:auto 0 0 0;width:auto;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px;z-index:5}nav strong{display:none}nav a{flex-direction:column;font-size:10px;gap:2px}main{margin:0;padding:14px 14px 90px}}
+@media print{nav,button,input,select,textarea:placeholder-shown,#pop{display:none!important}input[type=checkbox]{display:inline!important}main{margin:0}body{background:#fff;color:#000}.c{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="pop" hidden><div class="logo">MZA</div><h1>WELCOME TO MZA STUDY HUB</h1><p>Designed &amp; Developed by MZA</p><p>Zubair and Badrinath</p><p><button class="p" onclick="closePop()">Start Studying</button></p></div>
+<nav id="nav"></nav><main><div id="app"></div><footer><b>MZA STUDY HUB</b><br>Designed &amp; Developed by MZA<br>"Study Smart. Stay Consistent. Achieve More."</footer></main>
+<script>
+const NAMES=['Zubair','Badrinath'],KEY='mzaHub',$=s=>document.querySelector(s);
+const SYL={'Unit 1':['The Generation Gap (Benjamin M. Spock)','Prefixes, suffixes, synonyms, antonyms','G:Articles and prepositions','G:Degrees of comparison','W:Sentence types and punctuation'],
+'Unit 2':['Emerging Technologies','Homophones, homonyms, homographs','G:Noun-pronoun agreement','G:Subject-verb agreement','W:Paragraph and essay writing'],
+'Unit 3':['Leisure (W. H. Davies)','Be Thankful (poem)','G:Misplaced modifiers','G:Tenses','W:Formal letters and email'],
+'Unit 4':['Why a Start-Up Needs to Find its Customers First','Abbreviations, phrasal verbs, idioms','G:Redundancies and clichés','G:Active and passive voice','W:Note making and précis'],
+'Unit 5':['Professional Ethics','One word substitutes and collocations','G:Direct and indirect speech','G:Common errors','W:Technical report writing']};
+const base=()=>Object.entries(SYL).flatMap(([u,a],i)=>a.map((n,j)=>({id:'t'+i+'_'+j,u,cat:n[1]==':'?(n[0]=='G'?'Grammar':'Writing'):'Lesson',n:n.replace(/^[GW]:/,''),note:'',pri:'Medium',hard:false,done:''})));
+const fresh=()=>({tasks:base(),focus:{},sessions:[],quiz:[],goal:3});
+let D={s:[fresh(),fresh()],cur:0,theme:'dark',sound:true,seen:false,dur:{Study:25,'Short break':5,'Long break':15},timer:{mode:'Study',left:1500,end:0,who:0}};
+try{Object.assign(D,JSON.parse(localStorage[KEY]))}catch(e){}
+const save=()=>{try{localStorage[KEY]=JSON.stringify(D)}catch(e){alert('This browser is blocking storage, so progress will not be saved.')}};
+const S=()=>D.s[D.cur],day=(d=new Date())=>d.toLocaleDateString('en-CA'),ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return day(d)};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pct=a=>a.length?Math.round(a.filter(t=>t.done).length/a.length*100):0;
+const active=(s,d)=>s.tasks.some(t=>t.done==d)||s.focus[d]>0;
+const streak=s=>{let i=active(s,day())?0:1,n=0;while(active(s,ago(i++)))n++;return n};
+const bar=(l,v)=>`<div class="row" style="justify-content:space-between"><span>${l}</span><b>${v}%</b></div><div class="bar"><i style="width:${v}%"></i></div>`;
+const chart=(t,a)=>{const m=Math.max(1,...a.map(x=>x[1]));return `<div class="c"><h3>${t}</h3><div class="chart">${a.map(x=>`<div>${x[1]}<i style="height:${x[1]/m*90}px"></i>${x[0]}</div>`).join('')}</div></div>`};
+const who=()=>`<div class="row">${NAMES.map((n,i)=>`<button class="${i==D.cur?'p':''}" onclick="D.cur=${i};quiz=null;save();render()">${n}</button>`).join('')}</div>`;
+function ach(s){const d=s.tasks.filter(t=>t.done).length,p=pct(s.tasks);return [['First task completed',d>0],['10 tasks completed',d>=10],['First unit completed',Object.keys(SYL).some(u=>pct(s.tasks.filter(t=>t.u==u))==100)],['50% syllabus completed',p>=50],['100% syllabus completed',p==100],['3-day study streak',streak(s)>=3]]}
+function profile(i){const s=D.s[i],d=s.tasks.filter(t=>t.done).length,p=pct(s.tasks),today=s.tasks.filter(t=>t.done==day()).length;
+return `<div class="c"><h2>${NAMES[i]}</h2><div class="row" style="gap:20px"><div class="ring" style="--v:${p}"><b>${p}%</b></div><div>${d} completed<br>${s.tasks.length-d} remaining<br>${streak(s)}-day streak<br>${today}/${s.goal} daily goal<br>${s.focus[day()]||0} focus minutes today</div></div><p><small>${p==100?'Syllabus complete. Keep revising.':today>=s.goal?'Goal reached today. Good work.':'One topic at a time. Start with the next one.'}</small></p></div>`}
+function stats(i){const s=D.s[i],f=k=>pct(s.tasks.filter(k));return `<div class="c"><h3>${NAMES[i]}: progress</h3>${bar('Overall',pct(s.tasks))}${Object.keys(SYL).map(u=>bar(u,f(t=>t.u==u))).join('')}${bar('Grammar',f(t=>t.cat=='Grammar'))}${bar('Writing skills',f(t=>t.cat=='Writing'))}</div>`+
+chart(NAMES[i]+': topics per day',[6,5,4,3,2,1,0].map(n=>[ago(n).slice(8),s.tasks.filter(t=>t.done==ago(n)).length]))+
+chart(NAMES[i]+': topics per week',[3,2,1,0].map(w=>[w?w+'w ago':'This week',s.tasks.filter(t=>[0,1,2,3,4,5,6].some(n=>t.done==ago(w*7+n))).length]))}
+let q='',filter='All',sort='Unit';
+function list(){const r={High:0,Medium:1,Low:2};let a=S().tasks.filter(t=>t.n.toLowerCase().includes(q.toLowerCase())&&(filter=='All'||(filter=='Completed')==!!t.done));
+a.sort((x,y)=>sort=='Priority'?r[x.pri]-r[y.pri]:sort=='Name'?x.n.localeCompare(y.n):x.u.localeCompare(y.u));
+return a.map(t=>`<div class="c ${t.done?'done':''}"><div class="row"><input type="checkbox" aria-label="Done" ${t.done?'checked':''} onchange="edit('${t.id}','done',this.checked?day():'')"><b class="n">${t.done?'✓ ':''}${esc(t.n)}</b></div><small>${esc(t.u)}, ${esc(t.cat)}</small><div class="row"><select aria-label="Priority" onchange="edit('${t.id}','pri',this.value)">${Object.keys(r).map(p=>`<option ${p==t.pri?'selected':''}>${p}</option>`).join('')}</select><button onclick="edit('${t.id}','hard',${!t.hard})">${t.hard?'Difficult (unmark)':'Mark difficult'}</button>${t.id[0]=='c'?`<button onclick="rename('${t.id}')">Edit</button><button onclick="del('${t.id}')">Delete</button>`:''}</div><textarea rows="2" style="width:100%" placeholder="Personal note" onchange="edit('${t.id}','note',this.value)">${esc(t.note)}</textarea></div>`).join('')||'<p>No tasks match. Change the search or filter.</p>'}
+function edit(id,k,v){S().tasks.find(t=>t.id==id)[k]=v;save();if(k=='done')beep();if(k!='note')$('#list').innerHTML=list()}
+function add(){const n=$('#new').value.trim();if(!n)return;S().tasks.push({id:'c'+Date.now(),u:$('#unit').value,cat:'Custom',n,note:'',pri:'Medium',hard:false,done:''});save();render()}
+function rename(id){const t=S().tasks.find(t=>t.id==id),n=prompt('Edit task',t.n);if(n&&n.trim())edit(id,'n',n.trim())}
+function del(id){if(confirm('Delete this task?')){S().tasks=S().tasks.filter(t=>t.id!=id);save();render()}}
+const SLOTS=[['Unit 1',14,15],['Unit 2',15,16],['Break',16,16.25],['Unit 3',16.25,17.25],['Unit 4',17.25,18.25],['Unit 5',18.25,19.25],['Dinner',19.25,19.75],['2-mark grammar',19.75,20.75],['1-mark grammar',20.75,21.5],['Break',21.5,21.75],['Writing skills',21.75,22.5],['Revision',22.5,23.25],['Final test',23.25,24]];
+const hm=h=>`${Math.floor(h)%12||12}:${String(Math.round(h%1*60)).padStart(2,'0')} ${h<12||h==24?'AM':'PM'}`;
+function table(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;return SLOTS.map(([n,a,b])=>`<div class="c row ${h>=a&&h<b?'now':''}"><b>${n}</b><span>${hm(a)} to ${hm(b)}</span><small>${h>=b?'Finished':h>=a?'Now':'Upcoming'}</small></div>`).join('')}
+function beep(){if(!D.sound)return;try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();g.gain.value=.08;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.2);o.onended=()=>a.close()}catch(e){}}
+const T=()=>D.timer,left=()=>T().end?Math.max(0,Math.ceil((T().end-Date.now())/1000)):T().left,clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function setMode(m){D.timer={mode:m,left:D.dur[m]*60,end:0,who:D.cur};save();render()}
+function start(){if(!T().end){if(T().left==D.dur[T().mode]*60)T().who=D.cur;T().end=Date.now()+T().left*1000;save();render()}}
+function pause(){T().left=left();T().end=0;save();render()}
+function tick(){if(T().end&&!left()){const w=T().who,m=T().mode,s=D.s[w],min=D.dur[m],d=day(new Date(T().end));s.sessions.unshift({d,m,min});if(m=='Study')s.focus[d]=(s.focus[d]||0)+min;beep();setMode(m);alert(m+' session complete for '+NAMES[w])}const c=$('#clock');if(c)c.textContent=clock(left())}
+const Q=[['Tenses','She ___ here since 2020.',['lives','has lived','is living'],1,'"Since" takes the present perfect.'],['Tenses','By next June, we ___ the course.',['finish','finished','will have finished'],2,'Future perfect: done before a future time.'],['Voice','Passive of "He writes a letter."',['A letter is written by him.','A letter was written by him.','A letter is writing by him.'],0,'Simple present passive is is/are + past participle.'],['Voice','Active of "The bug was fixed by Ravi."',['Ravi fixes the bug.','Ravi fixed the bug.','Ravi had fixed the bug.'],1,'"Was fixed" is simple past.'],['Speech','He said, "I am busy."',['He said that he is busy.','He said that he was busy.','He said that I was busy.'],1,'Present shifts to past; "I" becomes "he".'],['Speech','She asked, "Where do you live?"',['She asked where did I live.','She asked where I lived.','She asked where do I live.'],1,'Reported questions use statement word order.'],['Agreement','Each of the students ___ a laptop.',['have','has','are having'],1,'"Each" is singular.'],['Agreement','Neither the teacher nor the students ___ ready.',['is','was','are'],2,'The verb agrees with the nearer subject.'],['Sentences','"I left early because I was tired." is',['simple','compound','complex'],2,'It has one dependent clause.'],['Sentences','"He ran, but he missed the bus." is',['compound','complex','simple'],0,'Two independent clauses joined by "but".']];
+let quiz=null;
+function startQuiz(t){const ids=Q.map((x,i)=>i).filter(i=>t=='All'||Q[i][0]==t);quiz={ids,i:0,wrong:[],pick:null};render()}
+function answer(k){if(quiz.pick!=null)return;quiz.pick=k;const id=quiz.ids[quiz.i];if(k!=Q[id][3])quiz.wrong.push(id);render()}
+function nextQ(){quiz.i++;quiz.pick=null;if(quiz.i==quiz.ids.length){S().quiz.unshift({d:day(),score:quiz.ids.length-quiz.wrong.length,n:quiz.ids.length});save()}render()}
+function retry(){quiz={ids:quiz.wrong,i:0,wrong:[],pick:null};render()}
+function quizView(){const h=`<h3>History</h3>${S().quiz.slice(0,8).map(x=>`<div>${x.d}: ${x.score}/${x.n}</div>`).join('')||'No attempts yet.'}`;
+if(!quiz)return `<div class="row">${['All',...new Set(Q.map(x=>x[0]))].map(t=>`<button onclick="startQuiz('${t}')">${t}</button>`).join('')}</div><div class="c">${h}</div>`;
+if(quiz.i==quiz.ids.length)return `<div class="c"><h2>Score: ${quiz.ids.length-quiz.wrong.length}/${quiz.ids.length}</h2>${quiz.wrong.length?'<button class="p" onclick="retry()">Retry incorrect</button> ':''}<button onclick="quiz=null;render()">New quiz</button>${h}</div>`;
+const [t,text,o,c,why]=Q[quiz.ids[quiz.i]],p=quiz.pick;return `<div class="c"><small>${t}, question ${quiz.i+1} of ${quiz.ids.length}</small><h3>${text}</h3>${o.map((x,k)=>`<p><button onclick="answer(${k})">${x}${p!=null&&k==c?' ✓ Correct':p==k?' ✗ Your answer':''}</button></p>`).join('')}${p!=null?`<p>${p==c?'Right.':'Not quite.'} ${why}</p><button class="p" onclick="nextQ()">Next</button>`:''}</div>`}
+function exportData(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='mza-study-hub.json';a.click()}
+async function importData(f){try{const x=JSON.parse(await f.text());if(x.s.length!=2||!x.s.every(s=>s.tasks.every(t=>/^\w+$/.test(t.id))&&s.quiz&&s.sessions&&s.focus))throw 0;if(confirm('Replace current data with this file?')){Object.assign(D,x);save();render()}}catch(e){alert('That file is not a valid MZA Study Hub export.')}}
+function reset(i){if(confirm('Reset all data for '+NAMES[i]+'? This cannot be undone.')){D.s[i]=fresh();if(T().who==i)D.timer={mode:'Study',left:D.dur.Study*60,end:0,who:i};save();render()}}
+function closePop(){$('#pop').hidden=true;D.seen=true;save()}
+const PAGES={home:['Home','M3 11l9-8 9 8v10H3z'],zubair:['Zubair','M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-8 15-8 16 0'],badrinath:['Badrinath','M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-8 15-8 16 0'],checklist:['Checklist','M4 12l5 5L20 6'],timetable:['Timetable','M4 5h16v16H4zM4 10h16M8 2v5M16 2v5'],timer:['Timer','M12 5a8 8 0 100 16 8 8 0 000-16v8l4 2M9 2h6'],quiz:['Quiz','M8 8c0-6 10-4 6 2l-2 3v2M12 19v2'],achievements:['Awards','M7 3h10v6a5 5 0 01-10 0zM12 14v7M8 21h8'],reports:['Reports','M5 21V11M12 21V3M19 21v-7'],settings:['Settings','M4 7h16M4 17h16M9 4v6M15 14v6']};
+function view(p){
+if(p=='zubair'||p=='badrinath'){const i=p=='zubair'?0:1;if(D.cur!=i){D.cur=i;quiz=null;save()}return profile(i)+`<div class="row"><a href="#checklist"><button class="p">Open checklist</button></a></div><div class="c"><h3>Achievements</h3>${ach(D.s[i]).filter(a=>a[1]).map(a=>`<div>✓ ${a[0]}</div>`).join('')||'Complete a task to earn the first one.'}</div><div class="grid">${stats(i)}</div>`}
+if(p=='checklist')return who()+`<div class="row"><input placeholder="Search tasks" value="${esc(q)}" oninput="q=this.value;$('#list').innerHTML=list()"><select onchange="filter=this.value;render()">${['All','Completed','Pending'].map(x=>`<option ${x==filter?'selected':''}>${x}</option>`)}</select><select onchange="sort=this.value;render()">${['Unit','Priority','Name'].map(x=>`<option ${x==sort?'selected':''}>${x}</option>`)}</select><button onclick="print()">Print checklist</button></div><div class="row"><input id="new" placeholder="New task"><select id="unit">${Object.keys(SYL).map(u=>`<option>${u}</option>`)}</select><button class="p" onclick="add()">Add task</button></div><div id="list">${list()}</div>`;
+if(p=='timetable')return table();
+if(p=='timer')return who()+`<div class="c"><div class="row">${Object.keys(D.dur).map(m=>`<button class="${m==T().mode?'p':''}" onclick="setMode('${m}')">${m}</button>`).join('')}</div><div class="big" id="clock">${clock(left())}</div><small>${T().mode} timer for ${NAMES[T().who]}</small><div class="row"><button class="p" onclick="start()">Start</button><button onclick="pause()">Pause</button><button onclick="setMode(T().mode)">Reset</button><button onclick="document.body.classList.toggle('focus');document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">Focus mode</button></div>${Object.entries(D.dur).map(([m,v])=>`<label>${m} (min) <input type="number" min="1" max="180" value="${v}" style="width:80px" onchange="D.dur['${m}']=Math.min(180,Math.max(1,Math.round(+this.value)||1));T().mode=='${m}'?setMode('${m}'):save()"></label> `).join('')}</div><div class="c"><h3>History</h3>Focused today: ${S().focus[day()]||0} min${S().sessions.slice(0,10).map(x=>`<div>${esc(x.d)}: ${esc(x.m)}, ${+x.min} min</div>`).join('')}</div>`;
+if(p=='quiz')return who()+quizView();
+if(p=='achievements')return who()+`<div class="c">Daily goal: <input type="number" min="1" value="${+S().goal}" style="width:80px" onchange="S().goal=Math.max(1,Math.round(+this.value)||1);save()"> topics</div><div class="grid">${ach(S()).map(a=>`<div class="c ${a[1]?'now':''}"><b>${a[0]}</b><br><small>${a[1]?'Earned':'Locked'}</small></div>`).join('')}</div>`;
+if(p=='reports')return `<button class="p" onclick="print()">Save report as PDF</button><p><small>Choose "Save as PDF" in the print window.</small></p><div class="grid">${NAMES.map((n,i)=>`<div>${profile(i)}${stats(i)}</div>`).join('')}</div>`;
+if(p=='settings')return `<div class="c row"><button onclick="D.theme=D.theme=='dark'?'light':'dark';save();render()">Theme: ${D.theme}</button><button onclick="D.sound=!D.sound;save();render();beep()">Sound: ${D.sound?'on':'off'}</button><button onclick="$('#pop').hidden=false">Show welcome</button></div><div class="c"><button onclick="exportData()">Export JSON</button><p>Import JSON: <input type="file" accept=".json" onchange="importData(this.files[0])"></p></div><div class="c row">${NAMES.map((n,i)=>`<button onclick="reset(${i})">Reset ${n}</button>`).join('')}</div>`;
+return `<div class="grid">${profile(0)}${profile(1)}</div>`}
+function render(){let p=location.hash.slice(1);if(!PAGES[p])p='home';document.documentElement.dataset.t=D.theme;const body=view(p);
+$('#app').innerHTML=`<h1>${p=='home'?'MZA Study Hub':PAGES[p][0]}</h1>`+body;
+$('#nav').innerHTML='<strong>MZA STUDY HUB</strong>'+Object.entries(PAGES).map(([k,v])=>`<a href="#${k}" class="${k==p?'on':''}"><svg class="i" viewBox="0 0 24 24"><path d="${v[1]}"/></svg>${v[0]}</a>`).join('');$('#nav').style.overflowX='auto'}
+onhashchange=()=>{document.body.classList.remove('focus');render();scrollTo(0,0)};
+for(let i=0;i<30;i++){const d=document.createElement('i');d.className='dot';d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:-${Math.random()*6}s`;$('#pop').append(d)}
+$('#pop').hidden=D.seen;render();setInterval(tick,500);setInterval(()=>location.hash=='#timetable'&&render(),60000);
+</script></body></html>
